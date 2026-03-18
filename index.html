@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pass Chuyên Anh – Tài Liệu Tiếng Anh Chuyên Sâu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-mid: #1a3260;
+      --navy-light: #254880;
+      --gold: #c9a84c;
+      --gold-light: #e4c97a;
+      --gold-pale: #f5ecd4;
+      --cream: #faf7f2;
+      --cream-dark: #f0ebe0;
+      --text: #1a1a2e;
+      --text-muted: #5a6070;
+      --white: #ffffff;
+      --border: rgba(201,168,76,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lora', serif;
+
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(15,31,61,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Lora', serif;
+      font-weight: 700; font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: 0.875rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 22px; border-radius: 4px;
+      font-weight: 500 !important;
+      color: var(--navy) !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 65% 50%, rgba(37,72,128,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 15% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(rgba(201,168,76,1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(201,168,76,1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-ornament {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 620px; height: 620px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.12);
+      box-shadow: 0 0 0 60px rgba(201,168,76,0.04), 0 0 0 120px rgba(201,168,76,0.025);
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 48px;
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--gold-light);
+      display: block;
+    }
+    .hero-desc {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem; line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: 500px; margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 36px; border-radius: 4px;
+      font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.04em; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid rgba(201,168,76,0.5);
+      color: var(--gold-light);
+      padding: 14px 36px; border-radius: 4px;
+      font-weight: 500; font-size: 0.9rem;
+      letter-spacing: 0.04em; text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* HERO CARD */
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 12px; padding: 36px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-title {
+      font-family: 'Lora', serif;
+      font-size: 1rem; color: var(--gold-light);
+      letter-spacing: 0.05em; margin-bottom: 24px;
+      text-transform: uppercase; font-weight: 600;
+    }
+    .stat-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .stat-item { display: flex; align-items: center; gap: 16px; }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .stat-text { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.4; }
+    .stat-text strong { color: var(--white); display: block; font-size: 1rem; }
+    .hero-divider { height: 1px; background: rgba(201,168,76,0.15); margin: 24px 0; }
+    .hero-trust {
+      font-size: 0.8rem; color: rgba(255,255,255,0.4);
+      text-align: center; letter-spacing: 0.05em;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 96px 48px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 16px;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--navy); margin-bottom: 16px;
+    }
+    .section-sub {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem; color: var(--text-muted); line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ─── PRODUCTS ─── */
+    #tai-lieu { background: var(--cream); }
+    .products-header { margin-bottom: 56px; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 10px; overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      box-shadow: 0 20px 48px rgba(15,31,61,0.12);
+      transform: translateY(-4px);
+    }
+    .card-badge-wrap {
+      background: var(--navy);
+      padding: 32px 28px 24px;
+      position: relative; overflow: hidden;
+    }
+    .card-badge-wrap::after {
+      content: '';
+      position: absolute; bottom: -1px; left: 0; right: 0; height: 32px;
+      background: var(--white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .card-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .card-icon { font-size: 2.4rem; margin-bottom: 8px; display: block; }
+    .card-body { padding: 24px 28px 28px; }
+    .card-title {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 10px; line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 0.875rem; color: var(--text-muted);
+      line-height: 1.7; margin-bottom: 20px;
+    }
+    .card-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .card-features li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    .card-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .card-price {
+      font-family: 'Lora', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--navy);
+    }
+    .card-price span { font-size: 0.85rem; color: var(--text-muted); font-family: 'Lora', serif; font-weight: 400; }
+    .card-footer {
+      padding: 0 28px 28px;
+      display: flex; gap: 10px;
+    }
+    .card-btn {
+      flex: 1; padding: 12px;
+      border-radius: 6px; font-size: 0.875rem; font-weight: 500;
+      text-align: center; cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .card-btn-primary {
+      background: var(--navy); color: var(--white); border: 1.5px solid var(--navy);
+    }
+    .card-btn-primary:hover { background: var(--navy-mid); }
+    .card-btn-secondary {
+      background: transparent; color: var(--navy);
+      border: 1.5px solid var(--cream-dark);
+    }
+    .card-btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── ABOUT ─── */
+    #ve-chung-minh { background: var(--navy); }
+    #ve-chung-minh .section-title { color: var(--white); }
+    #ve-chung-minh .section-sub { color: rgba(255,255,255,0.55); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      margin-top: 56px;
+    }
+    .about-text p {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem; color: rgba(255,255,255,0.7);
+      line-height: 1.85; margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--gold-light); font-weight: 600; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px;
+    }
+    .about-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 10px; padding: 24px;
+    }
+    .about-stat-num {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--gold-light);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .about-stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+    .about-img-box {
+      position: relative;
+    }
+    .about-quote-card {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px; padding: 40px;
+    }
+    .quote-mark {
+      font-family: 'Lora', serif;
+      font-size: 5rem; line-height: 0.6;
+      color: var(--gold); opacity: 0.4;
+      margin-bottom: 16px; display: block;
+    }
+    .quote-text {
+      font-family: 'Lora', serif;
+      font-style: italic; font-size: 1.15rem;
+      color: rgba(255,255,255,0.8); line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .quote-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--navy-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-weight: 700;
+      font-size: 1.1rem; color: var(--white);
+    }
+    .author-info { font-size: 0.85rem; }
+    .author-name { color: var(--gold-light); font-weight: 600; }
+    .author-role { color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .values-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .value-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px; border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--gold);
+    }
+    .value-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .value-text strong { color: var(--white); display: block; margin-bottom: 2px; font-size: 0.95rem; }
+    .value-text span { color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.5; }
+
+    /* ─── HOW IT WORKS ─── */
+    #mua-hang { background: var(--cream-dark); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 56px; position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+      height: 1px; background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+      opacity: 0.3;
+    }
+    .step-item { padding: 0 20px; text-align: center; }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--gold);
+      margin: 0 auto 24px;
+    }
+    .step-icon { font-size: 1.6rem; display: block; margin-bottom: 16px; }
+    .step-title {
+      font-family: 'Lora', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .step-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── CONTACT ─── */
+    #lien-he {
+      background: var(--cream);
+      border-top: 1px solid var(--cream-dark);
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      margin-top: 56px; align-items: start;
+    }
+    .contact-channels { display: flex; flex-direction: column; gap: 16px; }
+    .channel-card {
+      display: flex; align-items: center; gap: 20px;
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 10px; padding: 20px 24px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .channel-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(15,31,61,0.08);
+      transform: translateX(4px);
+    }
+    .channel-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+    }
+    .zalo { background: #0068FF22; }
+    .fb { background: #1877F222; }
+    .email-ch { background: rgba(201,168,76,0.12); }
+    .channel-info strong { display: block; color: var(--navy); font-size: 0.95rem; margin-bottom: 2px; }
+    .channel-info span { color: var(--text-muted); font-size: 0.82rem; }
+    .channel-arrow { margin-left: auto; color: var(--gold); font-size: 1.1rem; }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 12px; padding: 36px;
+    }
+    .form-title {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-muted); letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 6px; background: var(--cream);
+      font-family: 'Lora', serif; font-size: 0.9rem;
+      color: var(--text); transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--gold); background: var(--white); }
+    select.form-control { cursor: pointer; }
+    textarea.form-control { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; padding: 14px;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 6px;
+      font-family: 'Lora', serif; font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 0.05em; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .form-submit:hover { background: var(--navy-mid); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080f1e;
+      padding: 48px 48px 32px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand-name {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+    .footer-desc {
+      font-family: 'Lora', serif;
+      font-size: 0.9rem; color: rgba(255,255,255,0.4);
+      line-height: 1.8; max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px; font-weight: 600;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.875rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.3); }
+
+    /* ─── ANIMATION ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-ornament { display: none; }
+      section { padding: 64px 24px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .steps-grid::before { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Pass<span> Chuyên Anh</span></a>
+  <ul class="nav-links">
+    <li><a href="#tai-lieu">Tài liệu</a></li>
+    <li><a href="#ve-chung-minh">Về chúng mình</a></li>
+    <li><a href="#mua-hang">Cách mua</a></li>
+    <li><a href="#lien-he" class="nav-cta">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow fade-up">Tài liệu tiếng Anh chuyên sâu</div>
+      <h1 class="fade-up delay-1">
+        Chinh phục<br>
+        <em>Chuyên Anh</em>
+        cùng mình
+      </h1>
+      <p class="hero-desc fade-up delay-2">
+        Bộ đề thi & flashcard được biên soạn kỹ lưỡng, bám sát chương trình THPT chuyên và thi đại học — giúp bạn học đúng, luyện đủ, thi tự tin.
+      </p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="#tai-lieu" class="btn-primary">Xem tài liệu →</a>
+        <a href="#ve-chung-minh" class="btn-outline">Về chúng mình</a>
+      </div>
+    </div>
+    <div class="hero-card fade-up delay-4">
+      <div class="hero-card-title">Tài liệu nổi bật</div>
+      <ul class="stat-list">
+        <li class="stat-item">
+          <div class="stat-icon">📄</div>
+          <div class="stat-text">
+            <strong>Bộ đề thi chuyên Anh</strong>
+            Tổng hợp đề các trường chuyên toàn quốc + đáp án chi tiết
+          </div>
+        </li>
+        <li class="stat-item">
+          <div class="stat-icon">🗂️</div>
+          <div class="stat-text">
+            <strong>Flashcard từ vựng & ngữ pháp</strong>
+            Hệ thống theo chủ đề, ôn tập hiệu quả
+          </div>
+        </li>
+        <li class="stat-item">
+          <div class="stat-icon">✏️</div>
+          <div class="stat-text">
+            <strong>Bài tập theo chủ điểm ngữ pháp</strong>
+            Có giải thích lý thuyết đi kèm
+          </div>
+        </li>
+      </ul>
+      <div class="hero-divider"></div>
+      <div class="hero-trust">Cập nhật liên tục theo đề thi mới nhất</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="tai-lieu">
+  <div class="container">
+    <div class="products-header">
+      <div class="section-label">Kho tài liệu</div>
+      <h2 class="section-title">Đề thi & Flashcard chất lượng cao</h2>
+      <p class="section-sub">Tất cả tài liệu đều được biên soạn có hệ thống, phù hợp cho học sinh chuyên Anh từ THCS đến THPT và luyện thi đại học.</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- Card 1 -->
+      <div class="product-card">
+        <div class="card-badge-wrap">
+          <div class="card-tag">Bán chạy nhất</div>
+          <span class="card-icon">📋</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Bộ đề thi chuyên Anh THPT</div>
+          <p class="card-desc">Tổng hợp đề thi chọn học sinh giỏi cấp tỉnh & quốc gia, có đáp án chi tiết từng câu.</p>
+          <ul class="card-features">
+            <li>50+ đề thi các trường chuyên toàn quốc</li>
+            <li>Đáp án + hướng dẫn giải chi tiết</li>
+            <li>Phân dạng bài theo cấu trúc đề thi</li>
+            <li>Cập nhật đề mới nhất hằng năm</li>
+          </ul>
+          <div class="card-price">150.000₫ <span>/ bộ</span></div>
+        </div>
+        <div class="card-footer">
+          <a href="#lien-he" class="card-btn card-btn-primary">Mua ngay</a>
+          <a href="#lien-he" class="card-btn card-btn-secondary">Hỏi thêm</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card">
+        <div class="card-badge-wrap">
+          <div class="card-tag">Flashcard</div>
+          <span class="card-icon">🗂️</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Flashcard Từ Vựng & Ngữ Pháp</div>
+          <p class="card-desc">Hệ thống flashcard thông minh giúp ghi nhớ từ vựng học thuật và cấu trúc ngữ pháp nâng cao.</p>
+          <ul class="card-features">
+            <li>1000+ từ vựng theo chủ đề thi chuyên</li>
+            <li>Ngữ pháp B2–C1 có ví dụ minh họa</li>
+            <li>Dạng file PDF in được hoặc dùng Anki</li>
+            <li>Phân cấp độ từ cơ bản đến nâng cao</li>
+          </ul>
+          <div class="card-price">99.000₫ <span>/ bộ</span></div>
+        </div>
+        <div class="card-footer">
+          <a href="#lien-he" class="card-btn card-btn-primary">Mua ngay</a>
+          <a href="#lien-he" class="card-btn card-btn-secondary">Hỏi thêm</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card">
+        <div class="card-badge-wrap">
+          <div class="card-tag">Combo tiết kiệm</div>
+          <span class="card-icon">🎯</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Combo Luyện Thi Toàn Diện</div>
+          <p class="card-desc">Trọn bộ đề thi + flashcard + bài tập ngữ pháp – tất cả trong một gói, tiết kiệm hơn mua lẻ.</p>
+          <ul class="card-features">
+            <li>Đầy đủ cả 3 bộ tài liệu trên</li>
+            <li>Bài tập theo chủ điểm ngữ pháp riêng</li>
+            <li>Hỗ trợ giải đáp thắc mắc qua Zalo</li>
+            <li>Cập nhật miễn phí trong 12 tháng</li>
+          </ul>
+          <div class="card-price">220.000₫ <span>/ combo</span></div>
+        </div>
+        <div class="card-footer">
+          <a href="#lien-he" class="card-btn card-btn-primary">Mua combo</a>
+          <a href="#lien-he" class="card-btn card-btn-secondary">Chi tiết</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="ve-chung-minh">
+  <div class="container">
+    <div class="section-label">Về chúng mình</div>
+    <h2 class="section-title" style="color:var(--white)">Người đứng sau Pass Chuyên Anh</h2>
+    <p class="section-sub">Tài liệu được tạo ra từ kinh nghiệm thực chiến — không phải copy-paste từ nơi khác.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Mình là <strong>người đã trực tiếp trải qua con đường học chuyên Anh</strong>, hiểu rõ những điểm khó, những dạng bài hay gặp trong đề thi và những lỗ hổng kiến thức phổ biến nhất của học sinh.
+        </p>
+        <p>
+          Pass Chuyên Anh ra đời từ nhu cầu thực tế: <strong>thiếu tài liệu chất lượng cao, có hệ thống</strong> cho học sinh chuyên Anh THCS và THPT. Mình tự biên soạn, tự kiểm tra và liên tục cập nhật dựa trên phản hồi của người dùng.
+        </p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">500+</div>
+            <div class="about-stat-label">Học sinh đã dùng tài liệu</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">50+</div>
+            <div class="about-stat-label">Bộ đề thi chuyên</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">1000+</div>
+            <div class="about-stat-label">Flashcard từ vựng</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">3 năm</div>
+            <div class="about-stat-label">Kinh nghiệm biên soạn</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-box">
+        <div class="about-quote-card">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">
+            Mình muốn mỗi học sinh chuyên Anh đều có trong tay bộ tài liệu đủ tốt để tự tin bước vào phòng thi — không phải lo thiếu đề, thiếu từ vựng hay thiếu bài tập.
+          </p>
+          <div class="quote-author">
+            <div class="author-avatar">P</div>
+            <div class="author-info">
+              <div class="author-name">Pass Chuyên Anh</div>
+              <div class="author-role">Người biên soạn tài liệu</div>
+            </div>
+          </div>
+        </div>
+        <ul class="values-list">
+          <li class="value-item">
+            <span class="value-icon">🎯</span>
+            <div class="value-text">
+              <strong>Bám sát cấu trúc đề thi thực tế</strong>
+              <span>Không học thừa, không bỏ sót dạng bài quan trọng nào</span>
+            </div>
+          </li>
+          <li class="value-item">
+            <span class="value-icon">🔄</span>
+            <div class="value-text">
+              <strong>Cập nhật liên tục</strong>
+              <span>Đề mới, từ vựng mới được bổ sung thường xuyên</span>
+            </div>
+          </li>
+          <li class="value-item">
+            <span class="value-icon">💬</span>
+            <div class="value-text">
+              <strong>Hỗ trợ sau khi mua</strong>
+              <span>Hỏi gì mình cũng giải đáp qua Zalo hoặc Facebook</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="mua-hang">
+  <div class="container">
+    <div class="section-label">Cách mua hàng</div>
+    <h2 class="section-title">Nhận tài liệu chỉ trong vài phút</h2>
+    <p class="section-sub">Quy trình đơn giản, thanh toán linh hoạt, nhận file ngay sau khi xác nhận.</p>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-title">Chọn tài liệu</div>
+        <p class="step-desc">Xem danh sách và chọn bộ tài liệu phù hợp với nhu cầu của bạn.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-title">Liên hệ đặt mua</div>
+        <p class="step-desc">Nhắn tin qua Zalo hoặc Facebook, mình báo giá và hướng dẫn thanh toán.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-title">Chuyển khoản</div>
+        <p class="step-desc">Thanh toán qua ngân hàng hoặc MoMo, nhanh chóng và an toàn.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-title">Nhận file ngay</div>
+        <p class="step-desc">Mình gửi link tải tài liệu trong vòng 5–15 phút sau khi nhận thanh toán.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="lien-he">
+  <div class="container">
+    <div class="section-label">Liên hệ</div>
+    <h2 class="section-title">Mua hàng & hỏi đáp</h2>
+    <p class="section-sub">Bạn có thể nhắn tin trực tiếp qua Zalo hoặc Facebook, hoặc để lại thông tin bên dưới — mình sẽ phản hồi sớm nhất có thể.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-channels">
+          <a href="https://zalo.me/" target="_blank" class="channel-card">
+            <div class="channel-icon zalo">💬</div>
+            <div class="channel-info">
+              <strong>Zalo</strong>
+              <span>Nhắn tin trực tiếp – phản hồi nhanh nhất</span>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="https://facebook.com/" target="_blank" class="channel-card">
+            <div class="channel-icon fb">📘</div>
+            <div class="channel-info">
+              <strong>Facebook</strong>
+              <span>Inbox fanpage để đặt mua hoặc hỏi thêm</span>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="mailto:hello@passchuyenanh.com" class="channel-card">
+            <div class="channel-icon email-ch">✉️</div>
+            <div class="channel-info">
+              <strong>Email</strong>
+              <span>hello@passchuyenanh.com</span>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div class="form-title">Để lại thông tin đặt mua</div>
+        <div class="form-group">
+          <label class="form-label">Họ và tên</label>
+          <input type="text" class="form-control" placeholder="Nguyễn Văn A" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại / Zalo</label>
+          <input type="tel" class="form-control" placeholder="09xx xxx xxx" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tài liệu muốn mua</label>
+          <select class="form-control">
+            <option value="">-- Chọn tài liệu --</option>
+            <option>Bộ đề thi chuyên Anh THPT – 150.000₫</option>
+            <option>Flashcard Từ Vựng & Ngữ Pháp – 99.000₫</option>
+            <option>Combo Luyện Thi Toàn Diện – 220.000₫</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú thêm</label>
+          <textarea class="form-control" placeholder="Bạn đang học lớp mấy, cần tài liệu gì thêm?"></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Cảm ơn bạn! Mình sẽ liên hệ lại trong thời gian sớm nhất.')">Gửi yêu cầu đặt mua</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Pass Chuyên Anh</div>
+      <p class="footer-desc">Tài liệu tiếng Anh chuyên sâu cho học sinh chuyên Anh các cấp — đề thi, flashcard và bài tập được biên soạn có hệ thống.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Tài liệu</div>
+      <ul class="footer-links">
+        <li><a href="#tai-lieu">Bộ đề thi chuyên Anh</a></li>
+        <li><a href="#tai-lieu">Flashcard từ vựng</a></li>
+        <li><a href="#tai-lieu">Combo toàn diện</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Thông tin</div>
+      <ul class="footer-links">
+        <li><a href="#ve-chung-minh">Về chúng mình</a></li>
+        <li><a href="#mua-hang">Cách mua hàng</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 passchuyenanh.com — All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" class="social-btn" title="Zalo">💬</a>
+      <a href="#" class="social-btn" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .step-item, .channel-card, .about-stat, .value-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
